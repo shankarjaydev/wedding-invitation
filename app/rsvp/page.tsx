@@ -15,21 +15,21 @@ function RSVPContent() {
   };
 
   return (
-    <div className="w-full">
-      <RSVPSection
-        defaultGuestName={guest}
-        onTriggerConfetti={handleTriggerConfetti}
-      />
-      <Guestbook onTriggerConfetti={handleTriggerConfetti} />
-    </div>
-  );
+      <div className="w-full bg-[#faf3ea] min-h-screen">
+        <RSVPSection
+          defaultGuestName={guest}
+          onTriggerConfetti={handleTriggerConfetti}
+        />
+        <Guestbook onTriggerConfetti={handleTriggerConfetti} />
+      </div>
+      );
 }
 
-export default function RSVPPage() {
+      export default function RSVPPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center font-cinzel text-vedic-maroon">Loading RSVP...</div>}>
-      <RSVPContent />
-    </Suspense>
-  );
+      <Suspense fallback={<div className="p-12 text-center font-cinzel text-vedic-maroon">Loading RSVP...</div>}>
+        <RSVPContent />
+      </Suspense>
+      );
 }
 

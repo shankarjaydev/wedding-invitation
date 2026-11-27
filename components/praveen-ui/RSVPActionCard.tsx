@@ -103,7 +103,7 @@ export const RSVPActionCard: React.FC = () => {
           >
             <p className="text-[10px] font-cinzel font-semibold uppercase tracking-[0.2em] text-[#a07820] mb-1">Invited by</p>
             <p className="text-[13.5px] font-semibold text-[#4e0415]">Yandrapu Harinaryana(Late)</p>
-            <p className="text-[13px] text-[#4e0415]">Smt. Durga</p>
+            <p className="text-[13px] text-[#4e0415]">Smt. Yandrapu Subbalakshmi</p>
           </div>
           <div
             className="px-4 py-4 rounded-xl"
@@ -113,8 +113,8 @@ export const RSVPActionCard: React.FC = () => {
             }}
           >
             <p className="text-[10px] font-cinzel font-semibold uppercase tracking-[0.2em] text-[#a07820] mb-1">Invited by</p>
-            <p className="text-[13.5px] font-semibold text-[#4e0415]">Smt. Yandarpu Subbalakshmi</p>
-            <p className="text-[13px] text-[#4e0415]">Sri Harinarayana <span className="italic text-[#7a4030]">(Late)</span></p>
+            <p className="text-[13.5px] font-semibold text-[#4e0415]">Polavarapu Srirangarao</p>
+            <p className="text-[13px] text-[#4e0415]">Smt.Subbalakshmi <span className="italic text-[#7a4030]">(Late)</span></p>
           </div>
         </div>
 

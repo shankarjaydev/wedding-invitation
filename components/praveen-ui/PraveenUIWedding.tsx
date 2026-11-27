@@ -81,10 +81,7 @@ const GoldMandalaFooter: React.FC = () => (
 export const PraveenUIWedding: React.FC = () => {
   return (
     <div
-      className="relative min-h-screen w-full overflow-x-hidden selection:bg-[#d4a943]/30 selection:text-[#4e0415]"
-      style={{
-        background: "linear-gradient(180deg, #fdf8ef 0%, #f9f0d8 40%, #f3e5c0 75%, #ecdbb0 100%)",
-      }}
+      className="relative min-h-screen w-full overflow-x-hidden bg-[#faf3ea] selection:bg-[#d4a943]/30 selection:text-[#4e0415]"
     >
       {/* Falling petals — full canvas */}
       <FallingPetals />
