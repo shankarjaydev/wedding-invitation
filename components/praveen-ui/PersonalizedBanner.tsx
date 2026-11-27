@@ -45,7 +45,7 @@ export const PersonalizedBanner: React.FC = () => {
         <GoldDivider className="my-4" />
 
         <p className="mx-auto max-w-lg text-[16px] sm:text-[18px] font-medium leading-relaxed text-[#4a1c24]">
-          With the divine blessings of our families, we warmly invite you and your family to grace and celebrate the wedding ceremony of <strong>Sai Kiran Mohan &amp; Sri Anusha</strong>.
+          With the divine blessings of our families, we warmly invite you and your family to grace and celebrate the wedding ceremony of <strong>Shankar &amp; Valli</strong>.
         </p>
       </div>
     </SectionCard>

@@ -5,28 +5,28 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-invitation-eight-nu-66.vercel.app"
   ),
-  title: "Sai Kiran Mohan & Sri Anusha Wedding",
+  title: "Shankar & Valli Wedding",
   description:
-    "Join us for Sai Kiran Mohan and Sri Anusha's wedding celebration on Sunday, 22nd November 2026 at Madhura Banquet Hall, KPHB, Hyderabad.",
+  "Join us for Shankar and Valli's wedding celebration on Friday, 11th December 2026 night at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
   openGraph: {
     type: "website",
-    title: "Sai Kiran Mohan & Sri Anusha Wedding",
+    title: "Shankar & Valli Wedding",
     description:
-      "We cordially invite you to celebrate the wedding of Sai Kiran Mohan & Sri Anusha on Sunday, 22nd November 2026 at Madhura Banquet Hall, KPHB, Hyderabad.",
+    "We cordially invite you to celebrate the wedding of Shankar & Valli on Friday, 11th December 2026 night at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
     images: [
       {
         url: "/invite.png?v=5",
         width: 1200,
         height: 800,
-        alt: "Sai Kiran Mohan & Sri Anusha Wedding Invitation",
+        alt: "Shankar & Valli Wedding Invitation",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sai Kiran Mohan & Sri Anusha Wedding",
+    title: "Shankar & Valli Wedding",
     description:
-      "We cordially invite you to celebrate the wedding of Sai Kiran Mohan & Sri Anusha on Sunday, 22nd November 2026 at Madhura Banquet Hall, KPHB, Hyderabad.",
+    "We cordially invite you to celebrate the wedding of Shankar & Valli on Friday, 11th December 2026 night at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
     images: ["/invite.png?v=5"],
   },
   icons: {

@@ -6,70 +6,81 @@ import { GoldDivider } from "./GoldDivider";
 import { MapPin, Navigation } from "lucide-react";
 
 const MAP_DIRECTIONS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Madhura+Banquet+Hall+Flats+150+151+Vijetha+Supermarket+4th+floor+9th+phase+KPHB+Hyderabad";
+  "https://www.google.com/maps/search/?api=1&query=JK+Convention+Velpuru+Andhra+Pradesh";
 const MAP_EMBED_URL =
-  "https://maps.google.com/maps?q=Vijetha+Supermarket+KPHB+9th+phase+Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed";
+  "https://maps.google.com/maps?q=Velpuru+West+Godavari+Andhra+Pradesh&t=&z=14&ie=UTF8&iwloc=&output=embed";
 
 export const VenueCard: React.FC = () => {
   return (
     <SectionCard>
-      <div className="flex flex-col items-center w-full max-w-xl mx-auto">
-        {/* Top Icon Medallion */}
-        <div className="mx-auto mb-3 flex h-13 w-13 items-center justify-center rounded-full border border-[#cda043] bg-[radial-gradient(circle_at_35%_35%,#fffdf9_0%,#f5e8c4_100%)] text-[#b8860b] shadow-sm">
-          <MapPin size={24} className="text-[#8e1d38]" />
+      <div className="flex flex-col items-center w-full">
+        <div
+          className="mb-4 flex h-14 w-14 items-center justify-center rounded-full"
+          style={{
+            background: "linear-gradient(135deg, #7a0c24 0%, #4e0415 100%)",
+            border: "1.5px solid #d4a943",
+            boxShadow: "0 4px 16px rgba(122,12,36,0.3), 0 0 8px rgba(212,169,67,0.2)",
+          }}
+        >
+          <MapPin size={26} className="text-[#ffe9a0]" />
         </div>
 
-        {/* Heading */}
+        <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.38em] text-[#a07820] font-cinzel">
+          Venue &amp; Location
+        </p>
+
         <h2
-          className="text-center text-[24px] sm:text-[30px] md:text-[34px] font-bold uppercase leading-tight tracking-[0.14em] text-[#5c1322] font-cinzel"
+          className="mt-1.5 text-[22px] sm:text-[28px] md:text-[32px] font-bold uppercase leading-tight tracking-[0.12em] text-[#4e0415] font-cinzel"
           style={{ fontFamily: "'Cinzel', serif" }}
         >
           Wedding Venue
         </h2>
 
-        {/* Divider */}
         <GoldDivider className="mt-4 mb-5" />
 
-        {/* Venue Information */}
-        <div className="text-center space-y-2">
-          <span className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.32em] text-[#966f22] font-cinzel">
-            KPHB, Hyderabad
+        <div
+          className="w-full text-center px-4 py-5 rounded-xl mb-6"
+          style={{
+            background: "linear-gradient(135deg, rgba(122,12,36,0.07) 0%, rgba(212,169,67,0.08) 100%)",
+            border: "1px solid rgba(212,169,67,0.35)",
+          }}
+        >
+          <span className="text-[11px] sm:text-[12px] font-semibold uppercase tracking-[0.32em] text-[#a07820] font-cinzel">
+            Velpuru, Tanuku Mandal
           </span>
-
           <h3
-            className="text-[26px] sm:text-[32px] md:text-[36px] font-bold uppercase tracking-[0.08em] text-[#5c1322] font-cinzel leading-tight"
+            className="mt-1 text-[22px] sm:text-[28px] md:text-[32px] font-bold uppercase tracking-[0.08em] text-[#4e0415] font-cinzel leading-tight"
             style={{ fontFamily: "'Cinzel', serif" }}
           >
-            Madhura Banquet Hall
+            J.K. CONVENTION
           </h3>
-
-          <p className="mx-auto max-w-md text-[16px] sm:text-[17px] font-medium leading-relaxed text-[#4a101b]">
-            Flats 150/151, Vijetha Supermarket, 4th floor, 9th phase, KPHB, Hyderabad.
-          </p>
-
-          <p className="mx-auto max-w-md text-[13.5px] sm:text-[14.5px] italic text-[#681d2c]/85">
-            Landmark: Above Vijetha Supermarket (4th Floor) • Elevator lift &amp; parking available.
+          <p className="mx-auto mt-2 max-w-xs text-[15px] sm:text-[16.5px] font-medium leading-relaxed text-[#2a0a12]">
+            Velpuru
           </p>
         </div>
 
-        {/* Directions Button */}
-        <div className="mt-6 mb-8">
-          <a
-            href={MAP_DIRECTIONS_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-[#cda043] bg-[linear-gradient(180deg,#7a182c_0%,#4e0c19_100%)] px-8 py-3 text-[12px] font-bold uppercase tracking-[0.18em] text-[#ffebad] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#661223] focus:outline-none cursor-pointer"
-            aria-label="Get directions to Madhura Banquet Hall"
-          >
-            <Navigation size={16} />
-            <span>Get Directions</span>
-          </a>
-        </div>
+        <a
+          href={MAP_DIRECTIONS_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-8 py-3 text-[12px] font-bold uppercase tracking-[0.18em] transition-all duration-300 hover:-translate-y-0.5 focus:outline-none cursor-pointer mb-7"
+          style={{
+            background: "linear-gradient(135deg, #7a0c24 0%, #4e0415 100%)",
+            border: "1.5px solid #d4a943",
+            color: "#ffe9a0",
+            boxShadow: "0 6px 20px rgba(122,12,36,0.35)",
+          }}
+        >
+          <Navigation size={16} />
+          <span>Get Directions</span>
+        </a>
 
-        {/* Embedded Interactive Map */}
-        <div className="relative w-full h-[260px] sm:h-[300px] overflow-hidden rounded-[18px] border border-[#cda043]/60 shadow-[0_8px_24px_rgba(77,20,30,.1)]">
+        <div
+          className="relative w-full h-[260px] sm:h-[300px] overflow-hidden rounded-2xl"
+          style={{ border: "1.5px solid rgba(212,169,67,0.5)", boxShadow: "0 8px 24px rgba(78,4,21,0.12)" }}
+        >
           <iframe
-            title="Madhura Banquet Hall KPHB Location"
+            title="J.K. Convention Velpuru Location"
             src={MAP_EMBED_URL}
             className="h-full w-full border-0"
             loading="lazy"

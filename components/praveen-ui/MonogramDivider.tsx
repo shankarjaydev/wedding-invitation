@@ -1,6 +1,6 @@
 import React from "react";
 
-export const MonogramDivider: React.FC<{ monogram?: string }> = ({ monogram = "S & S" }) => {
+export const MonogramDivider: React.FC<{ monogram?: string }> = ({ monogram = "S & V" }) => {
   return (
     <div className="relative z-30 mx-auto flex w-full max-w-4xl flex-col items-center justify-center px-6 pt-6 pb-2">
       {/* Traditional Telugu Triangular Chukka Muggu / Kolam (as seen in theme) */}
@@ -32,7 +32,7 @@ export const MonogramDivider: React.FC<{ monogram?: string }> = ({ monogram = "S
 
       <div className="flex w-full items-center justify-center gap-3">
         <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#cda043]/70 to-[#cda043]" />
-        
+
         {/* Monogram Seal */}
         <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#cda043] bg-[radial-gradient(circle_at_35%_35%,#7a182c_0%,#4e0c19_100%)] text-[12px] font-bold tracking-[0.2em] text-[#fff2cc] shadow-md font-cinzel">
           {monogram}

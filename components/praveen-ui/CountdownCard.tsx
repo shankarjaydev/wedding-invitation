@@ -58,7 +58,7 @@ export const CountdownCard: React.FC = () => {
 
         {isComplete ? (
           <p className="mx-auto mt-6 max-w-xl text-[17px] font-medium leading-8 text-[#573728]/90 sm:text-[19px]">
-            The blessed muhurtham has arrived. Thank you for showering your blessings upon Sai Kiran Mohan &amp; Sri Anusha.
+            The blessed muhurtham has arrived. Thank you for showering your blessings upon Shankar &amp; Valli.
           </p>
         ) : (
           <>

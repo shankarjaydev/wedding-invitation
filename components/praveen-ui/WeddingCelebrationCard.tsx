@@ -7,7 +7,7 @@ import { Clock, Calendar, MapPin, UtensilsCrossed } from "lucide-react";
 
 interface CalendarEvent {
   title: string;
-  type: "muhurtham" | "lunch";
+  type: "muhurtham" | "dinner";
   start: string;
   end: string;
   description: string;
@@ -15,105 +15,125 @@ interface CalendarEvent {
 
 const CALENDAR_EVENTS: CalendarEvent[] = [
   {
-    title: "Sai Kiran Mohan & Sri Anusha Wedding Muhurtham",
+    title: "Durga Shankar & Pushpavalli Wedding — Sumuhurtham",
     type: "muhurtham",
-    start: "20261122T111700",
-    end: "20261122T133000",
-    description: "Auspicious wedding ceremony of Sai Kiran Mohan & Sri Anusha at Madhura Banquet Hall, KPHB, Hyderabad.",
+    start: "20261112T041000",
+    end: "20261112T060000",
+    description:
+      "Sumuhurtham: On Friday 11th, December 2026 night at 4-10 a.m. (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
   },
   {
-    title: "Sai Kiran & Sri Anusha Kalyana Vindhu & Reception",
-    type: "lunch",
-    start: "20261122T123000",
-    end: "20261122T153000",
-    description: "Traditional wedding feast & lunch celebrating Sai Kiran Mohan & Sri Anusha.",
+    title: "Durga Shankar & Pushpavalli — Wedding Dinner",
+    type: "dinner",
+    start: "20261111T193000",
+    end: "20261111T220000",
+    description: "Wedding Dinner from 7:30 P.M. onwards at J.K. CONVENTION, Velpuru.",
   },
 ];
 
-const getGoogleCalendarUrl = (e: CalendarEvent) => {
-  return `https://calendar.google.com/calendar/render?${new URLSearchParams({
-    action: "TEMPLATE",
-    text: e.title,
-    dates: `${e.start}/${e.end}`,
-    ctz: "Asia/Kolkata",
-    location: "Madhura Banquet Hall, Flats 150/151, Vijetha Supermarket, 4th floor, 9th phase, KPHB, Hyderabad",
-    details: `${e.description}`,
-  }).toString()}`;
-};
+    const getGoogleCalendarUrl = (e: CalendarEvent) =>
+      `https://calendar.google.com/calendar/render?${new URLSearchParams({
+        action: "TEMPLATE",
+        text: e.title,
+        dates: `${e.start}/${e.end}`,
+        ctz: "Asia/Kolkata",
+        location: "J.K. CONVENTION, Velpuru",
+        details: e.description,
+      }).toString()}`;
 
-export const WeddingCelebrationCard: React.FC = () => {
-  return (
-    <SectionCard>
-      <div className="flex flex-col items-center w-full max-w-xl mx-auto">
-        {/* Saptapadi / Wedding Sacred Vows Illustration */}
-        <div className="mb-6 w-full max-w-[260px] sm:max-w-[320px] md:max-w-[360px] flex justify-center">
-          <img
-            src="/assets/theme/wedding_saptapadi.png"
-            alt="Bride and groom taking sacred wedding vows around the holy agni"
-            className="w-full h-auto object-contain drop-shadow-md"
-            draggable={false}
-          />
-        </div>
+  export const WeddingCelebrationCard: React.FC = () => {
+    return (
+      <SectionCard>
+            <div className="flex flex-col items-center w-full">
+              {/* Saptapadi illustration */}
+              <div className="relative mb-6 w-full max-w-[240px] sm:max-w-[300px] mx-auto flex justify-center">
+                <div
+                  className="absolute inset-0 pointer-events-none rounded-full"
+                  style={{
+                    background: "radial-gradient(circle, rgba(255,210,80,0.3) 0%, transparent 70%)",
+                    filter: "blur(16px)",
+                  }}
+                />
+                <img
+                  src="/assets/theme/wedding_saptapadi.png"
+                  alt="Sacred wedding vows"
+                  className="relative z-10 w-full h-auto object-contain drop-shadow-[0_8px_20px_rgba(122,12,36,0.18)]"
+                  draggable={false}
+                />
+              </div>
 
-        {/* Subtitle */}
-        <p className="text-[11.5px] sm:text-[13px] font-semibold uppercase tracking-[0.36em] text-[#8e1d38] font-cinzel">
-          Sacred Matrimony
-        </p>
+                <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.38em] text-[#a07820] font-cinzel">
+                  Sumuhurtham
+                </p>
 
-        {/* Date */}
-        <h2
-          className="mt-2 text-[30px] sm:text-[38px] md:text-[44px] font-bold uppercase tracking-[0.06em] text-[#5c1322] font-cinzel leading-tight"
-          style={{ fontFamily: "'Cinzel', serif" }}
-        >
-          Sunday, 22 November 2026
-        </h2>
+                {/* Date */}
+                <h2
+                  className="mt-2 text-[20px] sm:text-[26px] md:text-[30px] font-bold uppercase tracking-[0.08em] text-[#4e0415] font-cinzel leading-tight"
+                  style={{ fontFamily: "'Cinzel', serif" }}
+                >
+                  Friday, 11th December 2026
+                </h2>
+                <p className="text-[12.5px] sm:text-[14px] text-[#7a4030] italic mt-1">
+                  Night at 4-10 a.m. (early hrs. of Saturday) • Tula Lagnam
+                </p>
 
-        {/* Divider */}
-        <GoldDivider className="my-4" />
+                <GoldDivider className="my-4" />
 
-        {/* Muhurtham Time Badge */}
-        <div className="mx-auto my-3 inline-flex items-center gap-2.5 rounded-full border border-[#cda043] bg-[radial-gradient(ellipse_at_top,#fffdf7_0%,#fbf2de_100%)] px-6 py-2 shadow-sm">
-          <Clock size={16} className="text-[#8e1d38]" />
-          <span className="text-[15px] sm:text-[17px] font-bold tracking-wide text-[#8e1d38] font-cinzel">
-            Subamuhurtham at 11:17 AM
-          </span>
-        </div>
+                    {/* Sumuhurtham badge */}
+                    <div
+                      className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full mb-1"
+                      style={{
+                        background: "linear-gradient(135deg, #7a0c24 0%, #4e0415 100%)",
+                        border: "1.5px solid #d4a943",
+                        boxShadow: "0 4px 16px rgba(122,12,36,0.3), 0 0 8px rgba(212,169,67,0.2)",
+                      }}
+                    >
+                      <Clock size={15} className="text-[#ffe9a0]" />
+                      <span className="text-[13px] sm:text-[15px] font-bold tracking-wide text-[#ffe9a0] font-cinzel">
+                        Sumuhurtham at 4:10 AM (Tula Lagnam)
+                      </span>
+                    </div>
 
-        {/* Feast & Venue Info */}
-        <div className="mt-4 space-y-2 text-center">
-          <p className="flex items-center justify-center gap-2 text-[15px] sm:text-[16.5px] font-medium text-[#4a1c24]">
-            <UtensilsCrossed size={17} className="text-[#b8860b]" />
-            <span>Kalyana Vindhu / Grand Wedding Feast from 12:30 PM onwards</span>
-          </p>
+                        {/* Details */}
+                        <div className="mt-5 space-y-2.5 text-center">
+                          <p className="flex items-center justify-center gap-2 text-[14px] sm:text-[15.5px] font-medium text-[#2a0a12]">
+                            <UtensilsCrossed size={16} className="text-[#a07820] flex-shrink-0" />
+                            <span>Dinner : 7:30 P.M. onwards (Friday, 11th December)</span>
+                          </p>
+                            <p className="flex items-center justify-center gap-2 text-[14px] sm:text-[15px] font-medium text-[#2a0a12]/85">
+                              <MapPin size={16} className="text-[#a07820] flex-shrink-0" />
+                              <span>J.K. CONVENTION, Velpuru</span>
+                            </p>
+                        </div>
 
-          <p className="flex items-center justify-center gap-2 text-[14.5px] sm:text-[15.5px] font-medium text-[#4a1c24]/90">
-            <MapPin size={17} className="text-[#b8860b]" />
-            <span>Madhura Banquet Hall, 9th Phase, KPHB, Hyderabad</span>
-          </p>
-        </div>
+                          {/* Invitation body */}
+                          <p className="mx-auto mt-5 max-w-xs sm:max-w-sm text-[14px] sm:text-[15.5px] font-medium leading-relaxed text-[#3a1218]">
+                            Please join us on Friday, 11th December 2026 night to shower your love and blessings upon{" "}
+                            <span className="font-semibold text-[#7a0c24]">Chi. Durga Shankar &amp; Chi.La.Sow. Pushpavalli</span> as they embark on this sacred journey of eternal togetherness.
+                          </p>
 
-        {/* Invitation Text */}
-        <p className="mx-auto mt-5 max-w-lg text-[15px] sm:text-[16.5px] font-medium leading-relaxed text-[#5c242e]">
-          Please join us on the auspicious morning of Sunday, 22 November to shower your love and blessings upon Sai Kiran Mohan &amp; Sri Anusha as they embark on this sacred journey of eternal togetherness.
-        </p>
-
-        {/* Calendar Buttons */}
-        <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          {CALENDAR_EVENTS.map((item) => (
-            <a
-              key={item.type}
-              href={getGoogleCalendarUrl(item)}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#cda043] bg-[linear-gradient(180deg,#fffdf9_0%,#f9eed6_100%)] px-6 py-2.5 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#5c1322] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#b8860b] hover:bg-[#fff9ea] focus:outline-none cursor-pointer"
-              aria-label={`Add ${item.title} to Google Calendar`}
-            >
-              <Calendar size={15} className="text-[#b8860b]" />
-              <span>Add {item.type === "muhurtham" ? "Muhurtham" : "Lunch"} to Calendar</span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </SectionCard>
-  );
+                            {/* Calendar buttons */}
+                            <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+                              {CALENDAR_EVENTS.map((item) => (
+                                <a
+                                  key={item.type}
+                                  href={getGoogleCalendarUrl(item)}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] transition-all duration-300 hover:-translate-y-0.5 focus:outline-none cursor-pointer"
+                                  style={{
+                                    background: "linear-gradient(180deg, #fdf8ef 0%, #f3e5c0 100%)",
+                                    border: "1.5px solid #d4a943",
+                                    color: "#4e0415",
+                                    boxShadow: "0 2px 8px rgba(212,169,67,0.2)",
+                                  }}
+                                >
+                                  <Calendar size={14} className="text-[#a07820]" />
+                                  <span>Add {item.type === "muhurtham" ? "Muhurtham" : "Dinner"} to Calendar</span>
+                                </a>
+                              ))}
+                            </div>
+                          </div>
+                        </SectionCard>
+                        );
 };

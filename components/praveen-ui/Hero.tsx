@@ -7,13 +7,12 @@ import { ChevronDown } from "lucide-react";
 export interface HeroProps {
   brideName?: string;
   groomName?: string;
-  subtitle?: string;
   blessingWord?: string;
 }
 
 export const Hero: React.FC<HeroProps> = ({
-  brideName = "Sri Anusha",
-  groomName = "Sai Kiran Mohan",
+  brideName = "Pushpavalli",
+  groomName = "Durga Shankar",
   blessingWord = "శుభమస్తు",
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
