@@ -7,17 +7,18 @@ export const metadata: Metadata = {
   ),
   title: "Shankar & Valli Wedding",
   description:
-  "Join us for Shankar and Valli's wedding celebration on Friday, 11th December 2026 at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
+    "Join us for Shankar and Valli's wedding celebration on Friday, 11th December 2026 at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
   openGraph: {
     type: "website",
     title: "Shankar & Valli Wedding",
     description:
-    "We cordially invite you to celebrate the wedding of Shankar & Valli on Friday, 11th December 2026 at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
+      "We cordially invite you to celebrate the wedding of Shankar & Valli on Friday, 11th December 2026 at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
     images: [
       {
-        url: "/invite.png?v=6",
+        url: "/invite.jpg?v=7",
         width: 705,
         height: 1024,
+        type: "image/jpeg",
         alt: "Shankar & Valli Wedding Invitation",
       },
     ],
@@ -26,8 +27,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Shankar & Valli Wedding",
     description:
-    "We cordially invite you to celebrate the wedding of Shankar & Valli on Friday, 11th December 2026 at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
-    images: ["/invite.png?v=6"],
+      "We cordially invite you to celebrate the wedding of Shankar & Valli on Friday, 11th December 2026 at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
+    images: ["/invite.jpg?v=7"],
   },
   icons: {
     icon: "/favicon.svg",
