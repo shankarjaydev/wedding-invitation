@@ -18,7 +18,7 @@ We solicit your gracious presence with family & friends on the auspicious occasi
 
 💕 Chi. Durga Shankar & Chi.La.Sow. Pushpavalli
 
-📅 On Friday 11th, December 2026 night at 4-10 a.m. (early hrs. of Saturday) Tula Lagnam
+📅 On Friday 11th, December 2026 at 4-10 a.m. (early hrs. of Saturday) Tula Lagnam
 🍽️ Dinner : 7:30 P.M. onwards
 📍 J.K. CONVENTION, Velpuru
 

@@ -1,10 +1,12 @@
 "use client";
 
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react";
+import { Volume2, VolumeX } from "lucide-react";
 import { FallingPetals } from "./FallingPetals";
 import { Hero } from "./Hero";
 import { MonogramDivider } from "./MonogramDivider";
 import { WeddingCelebrationCard } from "./WeddingCelebrationCard";
+import { CountdownCard } from "./CountdownCard";
 import { DivineBlessingsCard } from "./DivineBlessingsCard";
 import { EventsCard } from "./EventsCard";
 import { VenueCard } from "./VenueCard";
@@ -78,11 +80,97 @@ const GoldMandalaFooter: React.FC = () => (
   </div>
 );
 
+const InvitationAudioPlayer: React.FC = () => {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const manuallyPausedRef = useRef(false);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const tryPlay = () => {
+      if (manuallyPausedRef.current) return;
+      audio
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+          cleanup();
+        })
+        .catch(() => {
+          setIsPlaying(false);
+        });
+    };
+
+    const onFirstInteraction = () => {
+      tryPlay();
+    };
+
+    const cleanup = () => {
+      window.removeEventListener("pointerdown", onFirstInteraction);
+      window.removeEventListener("touchstart", onFirstInteraction);
+      window.removeEventListener("keydown", onFirstInteraction);
+    };
+
+    tryPlay();
+    window.addEventListener("pointerdown", onFirstInteraction, { passive: true });
+    window.addEventListener("touchstart", onFirstInteraction, { passive: true });
+    window.addEventListener("keydown", onFirstInteraction, { passive: true });
+
+    return cleanup;
+  }, []);
+
+  const toggleAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isPlaying) {
+      manuallyPausedRef.current = true;
+      audio.pause();
+      setIsPlaying(false);
+    } else {
+      manuallyPausedRef.current = false;
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
+    }
+  };
+
+  return (
+    <>
+      <audio
+        ref={audioRef}
+        src="/assets/audio/invitation-audio.mp3"
+        loop
+        preload="auto"
+      />
+      <button
+        type="button"
+        onClick={toggleAudio}
+        aria-label={isPlaying ? "Mute invitation music" : "Play invitation music"}
+        className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.15em] font-cinzel shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer"
+        style={{
+          background: "linear-gradient(135deg, #7a0c24 0%, #4e0415 100%)",
+          border: "1.5px solid #d4a943",
+          color: "#ffe9a0",
+          boxShadow: "0 6px 20px rgba(78,4,21,0.35), 0 0 10px rgba(212,169,67,0.25)",
+        }}
+      >
+        {isPlaying ? <Volume2 size={16} /> : <VolumeX size={16} />}
+        <span>{isPlaying ? "Music On" : "Play Music"}</span>
+      </button>
+    </>
+  );
+};
+
 export const PraveenUIWedding: React.FC = () => {
   return (
     <div
       className="relative min-h-screen w-full overflow-x-hidden bg-[#faf3ea] selection:bg-[#d4a943]/30 selection:text-[#4e0415]"
     >
+      {/* Background Invitation Audio Player */}
+      <InvitationAudioPlayer />
+
       {/* Falling petals — full canvas */}
       <FallingPetals />
 
@@ -109,6 +197,10 @@ export const PraveenUIWedding: React.FC = () => {
             <MonogramDivider monogram="S & V" />
 
             <WeddingCelebrationCard />
+
+            <MonogramDivider monogram="S & V" />
+
+            <CountdownCard />
 
             <MonogramDivider monogram="S & V" />
 

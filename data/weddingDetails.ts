@@ -24,7 +24,7 @@ export const WEDDING_DATA: WeddingDetails = {
       name: "Sumuhurtham",
       tamilName: "శుభ ముహూర్తం",
       date: "2026-11-12T04:10:00",
-      displayDate: "Friday 11th, November 2026 night (early hrs. of Saturday)",
+      displayDate: "Friday 11th, December 2026 (early hrs. of Saturday)",
       time: "4:10 AM",
       auspiciousDetails: "Tula Lagnam",
       description:

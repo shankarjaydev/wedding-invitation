@@ -1,14 +1,11 @@
 "use client";
 
-import React from "react";
-
-// CountdownCard commented out as requested. Uncomment whenever needed.
-/*
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { SectionCard } from "./SectionCard";
+import { GoldDivider } from "./GoldDivider";
 import { motion } from "framer-motion";
 
-const TARGET_DATE = new Date("2026-11-22T11:17:00+05:30");
+const TARGET_DATE = new Date("2026-12-12T04:10:00+05:30");
 
 function getCountdownUnits() {
   const diff = Math.max(0, TARGET_DATE.getTime() - Date.now());
@@ -27,46 +24,53 @@ function getCountdownUnits() {
 }
 
 export const CountdownCard: React.FC = () => {
-  const [units, setUnits] = useState(getCountdownUnits);
+  const [mounted, setMounted] = useState(false);
+  const [units, setUnits] = useState([
+    { value: "--", label: "Days" },
+    { value: "--", label: "Hours" },
+    { value: "--", label: "Mins" },
+    { value: "--", label: "Secs" },
+  ]);
   const [isComplete, setIsComplete] = useState(false);
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    setMounted(true);
+    const update = () => {
       setUnits(getCountdownUnits());
       setIsComplete(TARGET_DATE.getTime() - Date.now() <= 0);
-    }, 1000);
-
+    };
+    update();
+    const timer = setInterval(update, 1000);
     return () => clearInterval(timer);
   }, []);
 
   return (
-    <SectionCard className="overflow-hidden bg-[linear-gradient(180deg,#fffaf0_0%,#f3e8cc_100%)] px-6 py-8 text-center sm:px-8 sm:py-9 lg:col-span-2">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(214,181,101,.16),transparent_42%)]" />
-      <div className="absolute left-8 right-8 top-7 h-[1px] bg-gradient-to-r from-transparent via-[#c4a15b]/70 to-transparent" />
-
-      <div className="relative z-10">
-        <p className="mb-3 text-[11px] uppercase tracking-[0.36em] text-[#8c692d] font-cinzel">
+    <SectionCard>
+      <div className="relative z-10 flex flex-col items-center w-full">
+        <p className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.38em] text-[#a07820] font-cinzel">
           Countdown
         </p>
 
         <h2
-          className="mx-auto max-w-4xl text-center text-[22px] font-semibold uppercase leading-[1.25] tracking-[0.08em] text-[#3f2219] sm:text-[27px] md:text-[31px] lg:text-[32px] font-cinzel"
+          className="mt-1.5 text-[22px] sm:text-[28px] md:text-[32px] font-bold uppercase leading-tight tracking-[0.12em] text-[#4e0415] font-cinzel"
           style={{ fontFamily: "'Cinzel', serif" }}
         >
           The Auspicious Day Awaits
         </h2>
 
-        {isComplete ? (
-          <p className="mx-auto mt-6 max-w-xl text-[17px] font-medium leading-8 text-[#573728]/90 sm:text-[19px]">
+        <GoldDivider className="mt-4 mb-5" />
+
+        {mounted && isComplete ? (
+          <p className="mx-auto mt-2 max-w-md text-[15px] sm:text-[17px] font-medium leading-relaxed text-[#4e0415]">
             The blessed muhurtham has arrived. Thank you for showering your blessings upon Shankar &amp; Valli.
           </p>
         ) : (
           <>
-            <p className="mx-auto mt-5 max-w-[360px] text-[15px] font-medium leading-7 text-[#573728]/85 sm:text-[17px]">
-              Counting down to the sacred hour of 11:17 AM when two souls unite as one.
+            <p className="mx-auto max-w-md text-[14.5px] sm:text-[16px] font-medium leading-relaxed text-[#2a0a12]/85">
+              Counting down to the sacred hour of <span className="font-semibold text-[#7a0c24]">4:10 AM (Tula Lagnam)</span> on Friday 11th, December 2026 night when two souls unite as one.
             </p>
 
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-3">
+            <div className="mt-7 grid w-full max-w-lg grid-cols-2 gap-3.5 sm:grid-cols-4 sm:gap-4">
               {units.map((unit) => (
                 <motion.div
                   key={unit.label}
@@ -76,15 +80,20 @@ export const CountdownCard: React.FC = () => {
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="rounded-[14px] border border-[#d8ba6b]/60 bg-[#fffdfa] p-3 shadow-[0_10px_22px_rgba(61,34,22,.08),inset_0_1px_0_rgba(255,255,255,.9)] sm:p-4"
+                  className="rounded-2xl p-4 text-center"
+                  style={{
+                    background: "linear-gradient(135deg, rgba(122,12,36,0.07) 0%, rgba(212,169,67,0.12) 100%)",
+                    border: "1.5px solid rgba(212,169,67,0.45)",
+                    boxShadow: "0 6px 18px rgba(78,4,21,0.08)",
+                  }}
                 >
                   <span
-                    className="block text-[30px] font-semibold leading-none tracking-tight text-[#3f2219] sm:text-[38px] font-cinzel"
+                    className="block text-[30px] sm:text-[36px] font-bold leading-none tracking-tight text-[#7a0c24] font-cinzel"
                     style={{ fontFamily: "'Cinzel', serif" }}
                   >
                     {unit.value}
                   </span>
-                  <span className="mt-2 block text-[11px] font-medium uppercase tracking-[0.24em] text-[#8c692d] font-cinzel">
+                  <span className="mt-2 block text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#a07820] font-cinzel">
                     {unit.label}
                   </span>
                 </motion.div>
@@ -95,9 +104,4 @@ export const CountdownCard: React.FC = () => {
       </div>
     </SectionCard>
   );
-};
-*/
-
-export const CountdownCard: React.FC = () => {
-  return null;
 };
