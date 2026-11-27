@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://wedding-invitation-eight-nu-66.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://shankar-valli-wedding.vercel.app"
   ),
   title: "Shankar & Valli Wedding",
   description:
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
       "We cordially invite you to celebrate the wedding of Shankar & Valli on Friday, 11th December 2026 at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
     images: [
       {
-        url: "/invite.jpg?v=7",
+        url: "/invite.jpg?v=8",
         width: 705,
         height: 1024,
         type: "image/jpeg",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "Shankar & Valli Wedding",
     description:
       "We cordially invite you to celebrate the wedding of Shankar & Valli on Friday, 11th December 2026 at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
-    images: ["/invite.jpg?v=7"],
+    images: ["/invite.jpg?v=8"],
   },
   icons: {
     icon: "/favicon.svg",
