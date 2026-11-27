@@ -114,14 +114,14 @@ export const RSVPActionCard: React.FC = () => {
           >
             <p className="text-[10px] font-cinzel font-semibold uppercase tracking-[0.2em] text-[#a07820] mb-1">Invited by</p>
             <p className="text-[13.5px] font-semibold text-[#4e0415]">Polavarapu Srirangarao</p>
-            <p className="text-[13px] text-[#4e0415]">Smt.Subbalakshmi <span className="italic text-[#7a4030]">(Late)</span></p>
+            <p className="text-[13px] text-[#4e0415]">Smt.Subbalakshmi <span className="italic text-[#7a4030]"></span></p>
           </div>
         </div>
 
-        {/* Compliments */}
+        {/* Compliments
         <p className="mt-4 max-w-xs sm:max-w-sm text-[12px] sm:text-[13px] italic text-[#5a3020] text-center leading-relaxed">
           With best compliments from Sri M. Sriteja–Smt. Kavya, G. Murali–Smt. Nalinikumari &amp; Near and Dear
-        </p>
+        </p> */}
 
         {/* Action buttons */}
         <div className="mt-7 flex flex-col items-center gap-3.5 sm:flex-row sm:justify-center">
