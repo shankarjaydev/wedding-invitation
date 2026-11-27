@@ -3,21 +3,30 @@ import React from "react";
 export const GoldDivider: React.FC<{ className?: string }> = ({ className = "" }) => {
   return (
     <div
-      className={`mx-auto flex w-full max-w-[280px] items-center justify-center gap-2.5 ${className}`}
+      className={`mx-auto flex w-full max-w-[280px] items-center justify-center gap-3 ${className}`}
       aria-hidden="true"
     >
-      <span className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#d4af37]/65 to-[#d4af37]" />
-      
-      {/* Sacred Traditional Lotus & Diamond Ornament */}
+      <span className="h-[1px] flex-1 bg-gradient-to-r from-transparent via-[#cda043]/70 to-[#cda043]" />
+
+      {/* Symmetrical Telugu Kolam (Chukka Muggu) Motif */}
       <span className="flex items-center gap-1.5 text-[#b8860b]">
-        <span className="h-1.5 w-1.5 rotate-45 border border-[#d4af37] bg-[#fff8e8]" />
-        <svg viewBox="0 0 24 24" className="w-5 h-5 fill-[#b8860b] drop-shadow-[0_1px_2px_rgba(212,175,55,.4)]" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 3C12 3 10.5 7.5 7 9C3.5 10.5 2 12.5 2 12.5C2 12.5 6.5 13.5 8 16.5C9.5 19.5 12 21.5 12 21.5C12 21.5 14.5 19.5 16 16.5C17.5 13.5 22 12.5 22 12.5C22 12.5 20.5 10.5 17 9C13.5 7.5 12 3 12 3Z" />
+        <svg
+          viewBox="0 0 54 28"
+          className="w-12 h-6 stroke-[#b8860b] fill-none"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          {/* Symmetrical traditional Muggu curves with center sacred dots */}
+          <circle cx="27" cy="14" r="2" className="fill-[#b8860b]" />
+          <circle cx="15" cy="14" r="1.5" className="fill-[#b8860b]" />
+          <circle cx="39" cy="14" r="1.5" className="fill-[#b8860b]" />
+          <path d="M 15 6 Q 27 2 39 6 Q 47 14 39 22 Q 27 26 15 22 Q 7 14 15 6 Z" />
+          <path d="M 27 4 Q 37 14 27 24 Q 17 14 27 4 Z" stroke="#e092a4" strokeWidth="1" />
         </svg>
-        <span className="h-1.5 w-1.5 rotate-45 border border-[#d4af37] bg-[#fff8e8]" />
       </span>
 
-      <span className="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-[#d4af37]/65 to-[#d4af37]" />
+      <span className="h-[1px] flex-1 bg-gradient-to-l from-transparent via-[#cda043]/70 to-[#cda043]" />
     </div>
   );
 };

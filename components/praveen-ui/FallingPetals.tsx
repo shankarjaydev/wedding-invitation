@@ -6,33 +6,33 @@ import { motion } from "framer-motion";
 export const FallingPetals: React.FC = () => {
   return (
     <div className="pointer-events-none absolute inset-0 z-50 overflow-hidden opacity-85" aria-hidden="true">
-      {Array.from({ length: 24 }).map((_, t) => {
+      {Array.from({ length: 26 }).map((_, t) => {
         const type = t % 3;
-        let bg = "bg-[linear-gradient(135deg,#c41e3a_0%,#8b0000_60%,#4a000d_100%)]"; // Rose
-        let shadow = "shadow-[0_2px_8px_rgba(139,0,0,.35)]";
-        let width = 8 + (t % 4);
-        let height = 12 + (t % 5);
-        let rounded = "rounded-[70%_15%_70%_15%]";
+        let bg = "bg-[linear-gradient(135deg,#f8bbd0_0%,#f06292_55%,#ad1457_100%)]"; // Pink Lotus Petal
+        let shadow = "shadow-[0_2px_8px_rgba(233,30,99,0.3)]";
+        let width = 9 + (t % 4);
+        let height = 15 + (t % 5);
+        let rounded = "rounded-[80%_20%_80%_20%]";
 
         if (type === 1) {
-          // Marigold Petal
-          bg = "bg-[linear-gradient(135deg,#ffb703_0%,#fb8500_65%,#d45d00_100%)]";
-          shadow = "shadow-[0_2px_8px_rgba(251,133,0,.35)]";
-          width = 7 + (t % 3);
-          height = 14 + (t % 4);
-          rounded = "rounded-[60%_20%_60%_20%]";
+          // Fragrant White Jasmine Bud (*Malle Poolu*)
+          bg = "bg-[linear-gradient(135deg,#ffffff_0%,#fffde7_60%,#ffe082_100%)]";
+          shadow = "shadow-[0_2px_6px_rgba(255,235,59,0.25)]";
+          width = 6 + (t % 3);
+          height = 9 + (t % 3);
+          rounded = "rounded-[50%_50%_70%_70%]";
         } else if (type === 2) {
-          // Sacred Golden Akshatha / Jasmine bud
-          bg = "bg-[linear-gradient(135deg,#fff8db_0%,#ffd700_70%,#d4af37_100%)]";
-          shadow = "shadow-[0_2px_6px_rgba(212,175,55,.45)]";
-          width = 5 + (t % 3);
-          height = 7 + (t % 3);
+          // Sacred Golden Turmeric Akshatha Grains
+          bg = "bg-[linear-gradient(135deg,#fff9c4_0%,#ffd700_65%,#ffb300_100%)]";
+          shadow = "shadow-[0_2px_6px_rgba(255,193,7,0.35)]";
+          width = 5 + (t % 2);
+          height = 7 + (t % 2);
           rounded = "rounded-full";
         }
 
         return (
           <motion.span
-            key={`petal-${t}`}
+            key={`lotus-petal-${t}`}
             className={`absolute ${rounded} ${bg} ${shadow}`}
             initial={{
               y: -80,
@@ -41,21 +41,21 @@ export const FallingPetals: React.FC = () => {
               opacity: 0,
             }}
             animate={{
-              y: 1700,
-              x: t % 2 ? [0, 40, -22, 32] : [0, -38, 20, -30],
-              rotate: t % 2 ? 340 : -300,
+              y: 2200,
+              x: t % 2 ? [0, 45, -25, 35] : [0, -42, 22, -32],
+              rotate: t % 2 ? 360 : -320,
               opacity: [0, 0.9, 0.75, 0],
             }}
             transition={{
-              duration: 14 + (t % 7),
+              duration: 15 + (t % 8),
               repeat: Infinity,
-              delay: t * 0.4,
               ease: "linear",
+              delay: (t * 0.7) % 9,
             }}
             style={{
-              left: `${(t * 31 + 7) % 100}%`,
-              width,
-              height,
+              left: `${(t * 4.1 + 3) % 94}%`,
+              width: `${width}px`,
+              height: `${height}px`,
             }}
           />
         );

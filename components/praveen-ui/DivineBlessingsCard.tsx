@@ -3,7 +3,6 @@
 import React from "react";
 import { SectionCard } from "./SectionCard";
 import { GoldDivider } from "./GoldDivider";
-import { Sparkles } from "lucide-react";
 
 export interface DivineBlessingsProps {
   blessingText?: string;
@@ -16,28 +15,35 @@ export const DivineBlessingsCard: React.FC<DivineBlessingsProps> = ({
 }) => {
   return (
     <SectionCard>
-      <div className="text-center">
-        {/* Top Icon */}
-        <Sparkles className="mx-auto mb-3 text-[#9b7430]" size={22} />
+      <div className="text-center flex flex-col items-center w-full max-w-xl mx-auto">
+        {/* Sacred Divine Hands Offering Lotus Illustration */}
+        <div className="mb-6 w-full max-w-[280px] sm:max-w-[340px] md:max-w-[380px] flex justify-center">
+          <img
+            src="/assets/theme/divine_hands.png"
+            alt="Lord Vishnu's divine hand offering pink lotus to Goddess Lakshmi"
+            className="w-full h-auto object-contain drop-shadow-md"
+            draggable={false}
+          />
+        </div>
 
         {/* Heading */}
         <h2
-          className="text-center text-[24px] font-semibold uppercase leading-tight tracking-[0.08em] text-[#3f2219] sm:text-[28px] md:text-[32px] font-cinzel"
+          className="text-center text-[24px] sm:text-[30px] md:text-[34px] font-bold uppercase leading-tight tracking-[0.14em] text-[#5c1322] font-cinzel"
           style={{ fontFamily: "'Cinzel', serif" }}
         >
           With Divine Blessings
         </h2>
 
-        {/* Divider */}
-        <GoldDivider className="mt-5" />
+        {/* Telugu Kolam Flourish Divider */}
+        <GoldDivider className="mt-4 mb-4" />
 
         {/* Description */}
-        <p className="mx-auto mt-4 max-w-xl text-[16px] font-medium leading-8 text-[#573728] sm:text-[18px]">
+        <p className="mx-auto mt-2 max-w-lg text-[16px] sm:text-[18px] font-medium leading-relaxed text-[#4a1c24]">
           {blessingText}
         </p>
 
         {/* Subtext */}
-        <p className="mx-auto mt-4 max-w-md text-[14px] font-medium italic leading-7 text-[#8c692d]">
+        <p className="mx-auto mt-4 max-w-md text-[14px] sm:text-[15.5px] font-medium italic leading-relaxed text-[#8e1d38]">
           {subText}
         </p>
       </div>

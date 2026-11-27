@@ -5,14 +5,14 @@
 @tailwind utilities;
 
 :root {
-  --primary-gold: #d4af37;
-  --gold-glow: #fde08b;
-  --gold-dark: #966f22;
-  --royal-crimson: #6d1525;
-  --royal-burgundy: #480d19;
-  --royal-dark: #270710;
-  --royal-text: #3d141d;
-  --parchment: #fdfaf3;
+  --primary-gold: #cda043;
+  --gold-glow: #ffd700;
+  --gold-dark: #a17822;
+  --royal-crimson: #8e1d38;
+  --royal-burgundy: #5c1322;
+  --royal-text: #4a1c24;
+  --parchment: #faf3ea;
+  --sandalwood: #fcf7f0;
 }
 
 html {
@@ -20,40 +20,33 @@ html {
 }
 
 body {
-  background-color: #f7f1e4;
-  color: #38121a;
+  background-color: #faf3ea;
+  color: #4a1c24;
   font-family: 'Lora', Georgia, serif;
   overflow-x: hidden;
 }
 
-/* Royal Vedic Silk & Gold Brocade Background */
+/* Temple Sandalwood Silk Background with Subtle Golden Shimmer */
 .royal-bg {
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 230, 160, 0.45) 0%, transparent 45%),
-    radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.10) 0%, transparent 35%),
-    radial-gradient(circle at 90% 60%, rgba(109, 21, 37, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.09) 0%, transparent 45%),
-    linear-gradient(180deg, #fdfbf7 0%, #fbf6ec 30%, #f5ecd8 65%, #eee0c4 100%);
-}
-
-/* Gold Text Shimmer Effect */
-.text-gold-shimmer {
-  background: linear-gradient(135deg, #fff7d6 0%, #ffd700 35%, #d4af37 60%, #fff7d6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+    radial-gradient(ellipse at 50% 0%, rgba(255, 238, 190, 0.5) 0%, transparent 45%),
+    radial-gradient(circle at 10% 20%, rgba(205, 160, 67, 0.08) 0%, transparent 35%),
+    radial-gradient(circle at 90% 60%, rgba(142, 29, 56, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(205, 160, 67, 0.07) 0%, transparent 45%),
+    linear-gradient(180deg, #faf3ea 0%, #fbf5ed 30%, #f7eee1 65%, #f3e6d3 100%);
 }
 
 /* Custom Gold Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #f1e2c4;
+  background: #f7eee1;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #d4af37 0%, #a87926 100%);
+  background: linear-gradient(180deg, #cda043 0%, #8e1d38 100%);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8e621b;
+  background: #7a182c;
 }

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { SectionCard } from "./SectionCard";
 import { GoldDivider } from "./GoldDivider";
-import { MessageCircle, Share2, Sparkles } from "lucide-react";
+import { MessageCircle, Share2 } from "lucide-react";
 import { motion } from "framer-motion";
 
 const WHATSAPP_CONFIRM_URL =
@@ -53,62 +53,68 @@ export const RSVPActionCard: React.FC = () => {
   };
 
   return (
-    <SectionCard className="text-center lg:col-span-2">
-      {/* Icon */}
-      <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#d4af37] bg-[radial-gradient(circle_at_35%_35%,#fffdf9_0%,#f5e8c4_100%)] text-[#b8860b] shadow-[0_8px_20px_rgba(109,21,37,.1)]">
-        <Sparkles size={20} />
-      </div>
+    <SectionCard>
+      <div className="flex flex-col items-center w-full max-w-xl mx-auto">
+        {/* Seated Newlywed Couple on Golden Royal Swing Illustration */}
+        <div className="mb-6 w-full max-w-[260px] sm:max-w-[320px] md:max-w-[360px] flex justify-center">
+          <img
+            src="/assets/theme/seated_couple.png"
+            alt="Bride and groom seated together on royal swing"
+            className="w-full h-auto object-contain drop-shadow-md"
+            draggable={false}
+          />
+        </div>
 
-      {/* Heading */}
-      <h2
-        className="text-center text-[25px] font-bold uppercase leading-tight tracking-[0.08em] text-[#5c1322] sm:text-[29px] md:text-[33px] font-cinzel"
-        style={{ fontFamily: "'Cinzel', serif" }}
-      >
-        Grace Us With Your Presence
-      </h2>
-
-      {/* Divider */}
-      <GoldDivider className="mt-4" />
-
-      {/* Text */}
-      <p className="mx-auto mt-4 max-w-xl text-[16px] font-medium leading-8 text-[#4a101b] sm:text-[18px]">
-        Your gracious presence and heartfelt blessings will make our special day complete and will be cherished for a lifetime.
-      </p>
-
-      {/* Confirm on WhatsApp Button */}
-      <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <motion.a
-          href={WHATSAPP_CONFIRM_URL}
-          target="_blank"
-          rel="noreferrer"
-          whileTap={{ scale: 0.96 }}
-          whileHover={{ scale: 1.03 }}
-          className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border-2 border-[#d4af37] bg-[linear-gradient(180deg,#681d2c_0%,#3d0f19_100%)] px-8 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-[#ffebad] shadow-[0_14px_32px_rgba(77,20,30,.28),inset_0_1px_0_rgba(255,215,0,.4)] transition-all duration-300 hover:bg-[#521321] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ffd700]/60 cursor-pointer"
-          aria-label="Confirm attendance on WhatsApp"
+        {/* Heading */}
+        <h2
+          className="text-center text-[24px] sm:text-[30px] md:text-[34px] font-bold uppercase leading-tight tracking-[0.14em] text-[#5c1322] font-cinzel"
+          style={{ fontFamily: "'Cinzel', serif" }}
         >
-          <MessageCircle size={18} />
-          <span>Confirm on WhatsApp</span>
-        </motion.a>
+          Grace Us With Your Presence
+        </h2>
 
-        {/* Share Invitation Button */}
-        <motion.button
-          type="button"
-          onClick={handleShare}
-          whileTap={{ scale: 0.96 }}
-          whileHover={{ scale: 1.03 }}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-[#d4af37] bg-[linear-gradient(180deg,#fffdf9_0%,#f5e9ce_100%)] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#5c1322] shadow-[0_10px_24px_rgba(109,21,37,.12),inset_0_1px_0_rgba(255,255,255,.9)] transition-all duration-300 hover:bg-[#fff9ea] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4af37]/60 cursor-pointer"
-          aria-label="Share wedding invitation"
-        >
-          <Share2 size={16} />
-          <span>Share Invitation</span>
-        </motion.button>
-      </div>
+        {/* Divider */}
+        <GoldDivider className="mt-4 mb-4" />
 
-      {shareFeedback && (
-        <p className="mt-3 text-[13px] font-semibold text-[#8b0000]">
-          {shareFeedback}
+        {/* Heartfelt Message */}
+        <p className="mx-auto max-w-lg text-[16px] sm:text-[17.5px] font-medium leading-relaxed text-[#4a1c24]">
+          Your gracious presence and heartfelt blessings will make our special day complete and will be cherished for a lifetime.
         </p>
-      )}
+
+        {/* Actions */}
+        <div className="mt-7 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+          <motion.a
+            href={WHATSAPP_CONFIRM_URL}
+            target="_blank"
+            rel="noreferrer"
+            whileTap={{ scale: 0.96 }}
+            whileHover={{ scale: 1.03 }}
+            className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-[#cda043] bg-[linear-gradient(180deg,#7a182c_0%,#4e0c19_100%)] px-8 py-3 text-[12px] font-bold uppercase tracking-[0.16em] text-[#fff2cc] shadow-md transition-all duration-300 hover:bg-[#661223] focus:outline-none cursor-pointer"
+            aria-label="Confirm attendance on WhatsApp"
+          >
+            <MessageCircle size={18} />
+            <span>Confirm on WhatsApp</span>
+          </motion.a>
+
+          <motion.button
+            type="button"
+            onClick={handleShare}
+            whileTap={{ scale: 0.96 }}
+            whileHover={{ scale: 1.03 }}
+            className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full border border-[#cda043] bg-[linear-gradient(180deg,#fffdf9_0%,#fbf2dd_100%)] px-7 py-3 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#5c1322] shadow-sm transition-all duration-300 hover:bg-[#fff9ea] focus:outline-none cursor-pointer"
+            aria-label="Share wedding invitation"
+          >
+            <Share2 size={16} />
+            <span>Share Invitation</span>
+          </motion.button>
+        </div>
+
+        {shareFeedback && (
+          <p className="mt-3.5 text-[13px] font-semibold text-[#8e1d38]">
+            {shareFeedback}
+          </p>
+        )}
+      </div>
     </SectionCard>
   );
 };
