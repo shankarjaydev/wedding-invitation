@@ -1,65 +1,136 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef } from "react";
 
-export const FallingPetals: React.FC = () => {
-  return (
-    <div className="pointer-events-none absolute inset-0 z-50 overflow-hidden opacity-85" aria-hidden="true">
-      {Array.from({ length: 26 }).map((_, t) => {
-        const type = t % 3;
-        let bg = "bg-[linear-gradient(135deg,#f8bbd0_0%,#f06292_55%,#ad1457_100%)]"; // Pink Lotus Petal
-        let shadow = "shadow-[0_2px_8px_rgba(233,30,99,0.3)]";
-        let width = 9 + (t % 4);
-        let height = 15 + (t % 5);
-        let rounded = "rounded-[80%_20%_80%_20%]";
+interface RiceGrain {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  length: number;
+  width: number;
+  opacity: number;
+  color: string;
+  highlight: string;
+  rotation: number;
+  rotationSpeed: number;
+  swayOffset: number;
+}
 
-        if (type === 1) {
-          // Fragrant White Jasmine Bud (*Malle Poolu*)
-          bg = "bg-[linear-gradient(135deg,#ffffff_0%,#fffde7_60%,#ffe082_100%)]";
-          shadow = "shadow-[0_2px_6px_rgba(255,235,59,0.25)]";
-          width = 6 + (t % 3);
-          height = 9 + (t % 3);
-          rounded = "rounded-[50%_50%_70%_70%]";
-        } else if (type === 2) {
-          // Sacred Golden Turmeric Akshatha Grains
-          bg = "bg-[linear-gradient(135deg,#fff9c4_0%,#ffd700_65%,#ffb300_100%)]";
-          shadow = "shadow-[0_2px_6px_rgba(255,193,7,0.35)]";
-          width = 5 + (t % 2);
-          height = 7 + (t % 2);
-          rounded = "rounded-full";
+const GRAIN_PALETTE = [
+  { color: "#d99b08", highlight: "#fef08a" }, // rich turmeric yellow
+  { color: "#eab308", highlight: "#fef9c3" }, // bright akshatha gold
+  { color: "#ca8a04", highlight: "#fde047" }, // deep saffron turmeric
+  { color: "#f59e0b", highlight: "#fef3c7" }, // warm marigold rice
+];
+
+function randomBetween(a: number, b: number) {
+  return a + Math.random() * (b - a);
+}
+
+  function createGrain(width: number, height: number, scatterY = false): RiceGrain {
+    const palette = GRAIN_PALETTE[Math.floor(Math.random() * GRAIN_PALETTE.length)];
+    return {
+      x: randomBetween(0, width),
+      y: scatterY ? randomBetween(-20, height) : randomBetween(-40, -10),
+      vx: randomBetween(-0.3, 0.3),
+      vy: randomBetween(0.9, 1.8),
+      length: randomBetween(9, 14),
+      width: randomBetween(3, 4.2),
+      opacity: randomBetween(0.75, 0.95),
+      color: palette.color,
+      highlight: palette.highlight,
+      rotation: randomBetween(0, 360),
+      rotationSpeed: randomBetween(-2, 2),
+      swayOffset: randomBetween(0, Math.PI * 2),
+    };
+  }
+
+  function drawRiceGrain(ctx: CanvasRenderingContext2D, g: RiceGrain) {
+    ctx.save();
+    ctx.globalAlpha = g.opacity;
+    ctx.translate(g.x, g.y);
+    ctx.rotate((g.rotation * Math.PI) / 180);
+
+    const halfL = g.length / 2;
+    const halfW = g.width / 2;
+
+    // Tapered rice grain body
+    ctx.fillStyle = g.color;
+    ctx.beginPath();
+    ctx.moveTo(-halfL, 0);
+    ctx.quadraticCurveTo(0, -halfW * 1.4, halfL, 0);
+    ctx.quadraticCurveTo(0, halfW * 1.4, -halfL, 0);
+    ctx.closePath();
+    ctx.fill();
+
+    // Subtle sheen along grain ridge
+    ctx.strokeStyle = g.highlight;
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(-halfL * 0.55, -halfW * 0.2);
+    ctx.quadraticCurveTo(0, -halfW * 0.45, halfL * 0.55, -halfW * 0.15);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  export const FallingPetals: React.FC = () => {
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+    const animRef = useRef<number>(0);
+    const grains = useRef<RiceGrain[]>([]);
+    const startTime = useRef<number>(Date.now());
+
+    useEffect(() => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener("resize", resize);
+
+    grains.current = Array.from({ length: 45 }, () =>
+          createGrain(canvas.width, canvas.height, true)
+        );
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const tick = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const now = Date.now() - startTime.current;
+
+        for (const g of grains.current) {
+          g.x += g.vx + Math.sin(now * 0.0015 + g.swayOffset) * 0.35;
+          g.y += g.vy;
+          g.rotation += g.rotationSpeed;
+
+          if (g.y > canvas.height + 20) {
+            Object.assign(g, createGrain(canvas.width, canvas.height, false));
+          }
+
+          drawRiceGrain(ctx, g);
         }
 
-        return (
-          <motion.span
-            key={`lotus-petal-${t}`}
-            className={`absolute ${rounded} ${bg} ${shadow}`}
-            initial={{
-              y: -80,
-              x: 0,
-              rotate: 0,
-              opacity: 0,
-            }}
-            animate={{
-              y: 2200,
-              x: t % 2 ? [0, 45, -25, 35] : [0, -42, 22, -32],
-              rotate: t % 2 ? 360 : -320,
-              opacity: [0, 0.9, 0.75, 0],
-            }}
-            transition={{
-              duration: 15 + (t % 8),
-              repeat: Infinity,
-              ease: "linear",
-              delay: (t * 0.7) % 9,
-            }}
-            style={{
-              left: `${(t * 4.1 + 3) % 94}%`,
-              width: `${width}px`,
-              height: `${height}px`,
-            }}
-          />
-        );
-      })}
-    </div>
-  );
-};
+        animRef.current = requestAnimationFrame(tick);
+      };
+
+      animRef.current = requestAnimationFrame(tick);
+
+      return () => {
+        cancelAnimationFrame(animRef.current);
+        window.removeEventListener("resize", resize);
+      };
+    }, []);
+
+    return (
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none fixed inset-0 z-40 w-screen h-screen"
+        aria-hidden="true"
+      />
+    );
+  };

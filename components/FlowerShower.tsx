@@ -28,53 +28,69 @@ export const FlowerShower: React.FC<{
     };
     window.addEventListener("resize", handleResize);
 
-    // Rose & Marigold petal particle definition
-    const petalColors = [
-      "#E91E63", // Rose Pink
-      "#D81B60", // Deep Rose
-      "#FF5252", // Bright Red Rose
-      "#FFB300", // Marigold Orange
-      "#FFD54F", // Marigold Yellow
-      "#FFF176", // Jasmine Cream
+    // Yellow turmeric rice grains (Akshatha / Talambralu)
+    const grainPalette = [
+      { color: "#eab308", highlight: "#fef08a" },
+      { color: "#f2c94c", highlight: "#fef9c3" },
+      { color: "#facc15", highlight: "#fef08a" },
+      { color: "#d9a406", highlight: "#fde047" },
     ];
 
-    const petals = Array.from({ length: 35 }).map(() => ({
-      x: Math.random() * width,
-      y: Math.random() * height - height,
-      size: Math.random() * 12 + 8,
-      speedY: Math.random() * 1.5 + 0.8,
-      speedX: Math.sin(Math.random() * Math.PI) * 1.2,
-      rotation: Math.random() * 360,
-      rotationSpeed: (Math.random() - 0.5) * 2,
-      color: petalColors[Math.floor(Math.random() * petalColors.length)],
-      opacity: Math.random() * 0.4 + 0.6,
-    }));
+    const grains = Array.from({ length: 40 }).map(() => {
+      const palette = grainPalette[Math.floor(Math.random() * grainPalette.length)];
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height - height,
+        length: Math.random() * 4 + 7,
+        width: Math.random() * 1 + 2.3,
+        speedY: Math.random() * 1.1 + 0.75,
+        speedX: (Math.random() - 0.5) * 0.7,
+        rotation: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 2.2,
+        color: palette.color,
+        highlight: palette.highlight,
+        opacity: Math.random() * 0.3 + 0.65,
+      };
+    });
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      petals.forEach((p) => {
-        p.y += p.speedY;
-        p.x += Math.sin(p.y / 50) + p.speedX * 0.5;
-        p.rotation += p.rotationSpeed;
+      grains.forEach((g) => {
+        g.y += g.speedY;
+        g.x += Math.sin(g.y / 60) * 0.35 + g.speedX * 0.5;
+        g.rotation += g.rotationSpeed;
 
-        if (p.y > height + 20) {
-          p.y = -20;
-          p.x = Math.random() * width;
+        if (g.y > height + 20) {
+          g.y = -20;
+          g.x = Math.random() * width;
         }
 
         ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate((p.rotation * Math.PI) / 180);
-        ctx.globalAlpha = p.opacity;
-        ctx.fillStyle = p.color;
+        ctx.translate(g.x, g.y);
+        ctx.rotate((g.rotation * Math.PI) / 180);
+        ctx.globalAlpha = g.opacity;
 
-        // Draw curved flower petal shape
+        const halfL = g.length / 2;
+        const halfW = g.width / 2;
+
+        // Draw tapered rice grain shape
+        ctx.fillStyle = g.color;
         ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.bezierCurveTo(p.size / 2, -p.size / 2, p.size, 0, 0, p.size);
-        ctx.bezierCurveTo(-p.size, 0, -p.size / 2, -p.size / 2, 0, 0);
+        ctx.moveTo(-halfL, 0);
+        ctx.quadraticCurveTo(0, -halfW * 1.35, halfL, 0);
+        ctx.quadraticCurveTo(0, halfW * 1.35, -halfL, 0);
+        ctx.closePath();
         ctx.fill();
+
+        // Subtle sheen along grain ridge
+        ctx.strokeStyle = g.highlight;
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(-halfL * 0.55, -halfW * 0.2);
+        ctx.quadraticCurveTo(0, -halfW * 0.45, halfL * 0.55, -halfW * 0.15);
+        ctx.stroke();
+
         ctx.restore();
       });
 
@@ -100,14 +116,13 @@ export const FlowerShower: React.FC<{
   );
 };
 
-// Global helper to trigger celebratory petal burst
+// Global helper to trigger celebratory turmeric rice grain burst
 export const triggerWeddingConfetti = () => {
   confetti({
     particleCount: 50,
     spread: 70,
     origin: { y: 0.6 },
-    colors: ["#D4AF37", "#FFD700", "#E91E63", "#FF9800", "#FFFFFF"],
+    colors: ["#eab308", "#facc15", "#fde047", "#f59e0b", "#d4af37"],
     shapes: ["circle"],
   });
 };
-
