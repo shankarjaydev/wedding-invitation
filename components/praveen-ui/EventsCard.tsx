@@ -3,24 +3,24 @@
 import React from "react";
 import { SectionCard } from "./SectionCard";
 import { GoldDivider } from "./GoldDivider";
-import { Clock, Calendar, UtensilsCrossed, Sparkles } from "lucide-react";
+import { Clock, Calendar, Music, Sparkles } from "lucide-react";
 
 const EVENTS = [
   {
-    title: "Sumuhurtham",
-    date: "Friday 11th, December 2026 night",
-    time: "4:10 AM (early hrs. of Saturday)",
-    sub: "Tula Lagnam — Auspicious Wedding Ceremony",
-    description: "Sacred Jeelakarra Bellam & Mangalyadharana Ceremony",
+    title: "Haldi",
+    date: "Friday, 11th December 2026",
+    time: "10:00 AM",
+    sub: "Auspicious Turmeric Ceremony",
+    description: "Joyful Haldi ritual & blessings with turmeric and flowers",
     Icon: Sparkles,
   },
   {
-    title: "Dinner",
+    title: "Sangeeth",
     date: "Friday, 11th December 2026",
-    time: "7:30 PM onwards",
-    sub: "Wedding Reception Feast",
-    description: "Grand Wedding Dinner Celebration",
-    Icon: UtensilsCrossed,
+    time: "11:00 AM onwards",
+    sub: "Music, Dance & Celebration",
+    description: "Festive Sangeeth celebration with family & friends",
+    Icon: Music,
   },
 ];
 
@@ -53,7 +53,7 @@ export const EventsCard: React.FC = () => {
           className="mt-1.5 text-[22px] sm:text-[28px] md:text-[32px] font-bold uppercase leading-tight tracking-[0.12em] text-[#4e0415] font-cinzel"
           style={{ fontFamily: "'Cinzel', serif" }}
         >
-          Auspicious Events
+          Events
         </h2>
 
         <GoldDivider className="mt-4 mb-7" />

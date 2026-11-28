@@ -93,7 +93,7 @@ export const RSVPActionCard: React.FC = () => {
         </p>
 
         {/* Invited by section */}
-        <div className="mt-5 w-full grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+        {/* <div className="mt-5 w-full grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
           <div
             className="px-4 py-4 rounded-xl"
             style={{
@@ -116,7 +116,7 @@ export const RSVPActionCard: React.FC = () => {
             <p className="text-[13.5px] font-semibold text-[#4e0415]">Polavarapu Srirangarao</p>
             <p className="text-[13px] text-[#4e0415]">Smt.Subbalakshmi <span className="italic text-[#7a4030]"></span></p>
           </div>
-        </div>
+        </div> */}
 
         {/* Compliments
         <p className="mt-4 max-w-xs sm:max-w-sm text-[12px] sm:text-[13px] italic text-[#5a3020] text-center leading-relaxed">
