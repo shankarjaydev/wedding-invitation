@@ -3,7 +3,7 @@
 import React from "react";
 import { SectionCard } from "./SectionCard";
 import { GoldDivider } from "./GoldDivider";
-import { Clock, Calendar, Music, Sparkles } from "lucide-react";
+import { Clock, Calendar, UtensilsCrossed, Sparkles } from "lucide-react";
 
 const EVENTS = [
   {
@@ -15,12 +15,12 @@ const EVENTS = [
     Icon: Sparkles,
   },
   {
-    title: "Sangeeth",
+    title: "Reception",
     date: "Friday, 11th December 2026",
-    time: "11:00 AM onwards",
-    sub: "Music, Dance & Celebration",
-    description: "Festive Sangeeth celebration with family & friends",
-    Icon: Music,
+    time: "7:30 PM onwards",
+    sub: "Wedding Reception & Dinner",
+    description: "Grand Wedding Reception & Festive Dinner Celebration",
+    Icon: UtensilsCrossed,
   },
 ];
 

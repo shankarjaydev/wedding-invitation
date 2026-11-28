@@ -28,68 +28,86 @@ export const FlowerShower: React.FC<{
     };
     window.addEventListener("resize", handleResize);
 
-    // Yellow turmeric rice grains (Akshatha / Talambralu)
-    const grainPalette = [
-      { color: "#eab308", highlight: "#fef08a" },
-      { color: "#f2c94c", highlight: "#fef9c3" },
-      { color: "#facc15", highlight: "#fef08a" },
-      { color: "#d9a406", highlight: "#fde047" },
+    const palette = [
+      { color: "#d4a943", tipColor: "#f7e5a0" },
+      { color: "#e0b850", tipColor: "#fdf0b8" },
+      { color: "#c9972c", tipColor: "#efd17a" },
+      { color: "#eab308", tipColor: "#fef08a" },
     ];
 
-    const grains = Array.from({ length: 40 }).map(() => {
-      const palette = grainPalette[Math.floor(Math.random() * grainPalette.length)];
+    const particles = Array.from({ length: 34 }).map(() => {
+      const isSparkle = Math.random() < 0.35;
+      const p = palette[Math.floor(Math.random() * palette.length)];
       return {
         x: Math.random() * width,
         y: Math.random() * height - height,
-        length: Math.random() * 4 + 7,
-        width: Math.random() * 1 + 2.3,
-        speedY: Math.random() * 1.1 + 0.75,
-        speedX: (Math.random() - 0.5) * 0.7,
+        size: isSparkle ? Math.random() * 2 + 2.2 : Math.random() * 5 + 8,
+        speedY: isSparkle ? Math.random() * 0.45 + 0.45 : Math.random() * 0.6 + 0.65,
+        speedX: (Math.random() - 0.5) * 0.4,
         rotation: Math.random() * 360,
-        rotationSpeed: (Math.random() - 0.5) * 2.2,
-        color: palette.color,
-        highlight: palette.highlight,
-        opacity: Math.random() * 0.3 + 0.65,
+        rotationSpeed: (Math.random() - 0.5) * 1.4,
+        swayOffset: Math.random() * Math.PI * 2,
+        flipPhase: Math.random() * Math.PI * 2,
+        flipSpeed: Math.random() * 0.02 + 0.015,
+        color: p.color,
+        tipColor: p.tipColor,
+        opacity: isSparkle ? Math.random() * 0.35 + 0.35 : Math.random() * 0.25 + 0.45,
+        kind: isSparkle ? ("sparkle" as const) : ("petal" as const),
       };
     });
 
+    const startTime = Date.now();
+
     const render = () => {
       ctx.clearRect(0, 0, width, height);
+      const now = Date.now() - startTime;
 
-      grains.forEach((g) => {
-        g.y += g.speedY;
-        g.x += Math.sin(g.y / 60) * 0.35 + g.speedX * 0.5;
-        g.rotation += g.rotationSpeed;
+      particles.forEach((p) => {
+        p.y += p.speedY;
+        p.x += Math.sin(now * 0.0011 + p.swayOffset) * 0.35 + p.speedX * 0.5;
+        p.rotation += p.rotationSpeed;
+        p.flipPhase += p.flipSpeed;
 
-        if (g.y > height + 20) {
-          g.y = -20;
-          g.x = Math.random() * width;
+        if (p.y > height + 24) {
+          p.y = -24;
+          p.x = Math.random() * width;
         }
 
         ctx.save();
-        ctx.translate(g.x, g.y);
-        ctx.rotate((g.rotation * Math.PI) / 180);
-        ctx.globalAlpha = g.opacity;
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
 
-        const halfL = g.length / 2;
-        const halfW = g.width / 2;
-
-        // Draw tapered rice grain shape
-        ctx.fillStyle = g.color;
-        ctx.beginPath();
-        ctx.moveTo(-halfL, 0);
-        ctx.quadraticCurveTo(0, -halfW * 1.35, halfL, 0);
-        ctx.quadraticCurveTo(0, halfW * 1.35, -halfL, 0);
-        ctx.closePath();
-        ctx.fill();
-
-        // Subtle sheen along grain ridge
-        ctx.strokeStyle = g.highlight;
-        ctx.lineWidth = 0.6;
-        ctx.beginPath();
-        ctx.moveTo(-halfL * 0.55, -halfW * 0.2);
-        ctx.quadraticCurveTo(0, -halfW * 0.45, halfL * 0.55, -halfW * 0.15);
-        ctx.stroke();
+        if (p.kind === "sparkle") {
+          const twinkle = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(now * 0.004 + p.swayOffset));
+          ctx.globalAlpha = p.opacity * twinkle;
+          const r = p.size;
+          ctx.fillStyle = "#d4a943";
+          ctx.beginPath();
+          for (let i = 0; i < 4; i++) {
+            const angle = (i * Math.PI) / 2;
+            const nextAngle = angle + Math.PI / 4;
+            ctx.lineTo(Math.cos(angle) * r * 1.9, Math.sin(angle) * r * 1.9);
+            ctx.lineTo(Math.cos(nextAngle) * r * 0.4, Math.sin(nextAngle) * r * 0.4);
+          }
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.globalAlpha = p.opacity;
+          const flutter = 0.45 + 0.55 * Math.abs(Math.cos(p.flipPhase));
+          ctx.scale(1, flutter);
+          const s = p.size;
+          const grad = ctx.createLinearGradient(-s * 0.6, -s * 0.4, s * 0.6, s * 0.4);
+          grad.addColorStop(0, p.tipColor);
+          grad.addColorStop(0.55, p.color);
+          grad.addColorStop(1, p.tipColor);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(0, -s * 0.55);
+          ctx.bezierCurveTo(s * 0.55, -s * 0.35, s * 0.5, s * 0.35, 0, s * 0.55);
+          ctx.bezierCurveTo(-s * 0.45, s * 0.25, -s * 0.45, -s * 0.35, 0, -s * 0.55);
+          ctx.closePath();
+          ctx.fill();
+        }
 
         ctx.restore();
       });
@@ -116,13 +134,13 @@ export const FlowerShower: React.FC<{
   );
 };
 
-// Global helper to trigger celebratory turmeric rice grain burst
+// Global helper to trigger celebratory golden petal burst
 export const triggerWeddingConfetti = () => {
   confetti({
     particleCount: 50,
     spread: 70,
     origin: { y: 0.6 },
-    colors: ["#eab308", "#facc15", "#fde047", "#f59e0b", "#d4af37"],
+    colors: ["#d4a943", "#eab308", "#f7e5a0", "#e0b850", "#fde047"],
     shapes: ["circle"],
   });
 };
