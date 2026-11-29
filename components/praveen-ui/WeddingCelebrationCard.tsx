@@ -22,13 +22,13 @@ const CALENDAR_EVENTS: CalendarEvent[] = [
     description:
       "Sumuhurtham: On Friday 11th, December 2026 at 4-10 a.m. (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
   },
-  {
-    title: "Durga Shankar & Pushpavalli — Wedding Dinner",
-    type: "dinner",
-    start: "20261111T193000",
-    end: "20261111T220000",
-    description: "Wedding Dinner from 7:30 P.M. onwards at J.K. CONVENTION, Velpuru.",
-  },
+  // {
+  //   title: "Durga Shankar & Pushpavalli — Wedding Dinner",
+  //   type: "dinner",
+  //   start: "20261111T193000",
+  //   end: "20261111T220000",
+  //   description: "Wedding Dinner from 7:30 P.M. onwards at J.K. CONVENTION, Velpuru.",
+  // },
 ];
 
 const getGoogleCalendarUrl = (e: CalendarEvent) =>
@@ -108,7 +108,7 @@ export const WeddingCelebrationCard: React.FC = () => {
 
         {/* Invitation body */}
         <p className="mx-auto mt-5 max-w-xs sm:max-w-sm text-[14px] sm:text-[15.5px] font-medium leading-relaxed text-[#3a1218]">
-          Please join us on Friday, 11th December 2026to shower your love and blessings upon{" "}
+          Please join us on Friday, 11th December 2026 to shower your love and blessings upon{" "}
           <span className="font-semibold text-[#7a0c24]">Chi. Durga Shankar &amp; Chi.La.Sow. Pushpavalli</span> as they embark on this sacred journey of eternal togetherness.
         </p>
 
