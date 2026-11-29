@@ -15,9 +15,9 @@ export const metadata: Metadata = {
       "We cordially invite you to celebrate the wedding of Shankar & Valli on Friday, 11th December 2026 at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
     images: [
       {
-        url: "/invite.jpg?v=8",
-        width: 705,
-        height: 1024,
+        url: "/invite.jpg?v=9",
+        width: 1200,
+        height: 630,
         type: "image/jpeg",
         alt: "Shankar & Valli Wedding Invitation",
       },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "Shankar & Valli Wedding",
     description:
       "We cordially invite you to celebrate the wedding of Shankar & Valli on Friday, 11th December 2026 at 4:10 AM (early hrs. of Saturday) Tula Lagnam at J.K. CONVENTION, Velpuru.",
-    images: ["/invite.jpg?v=8"],
+    images: ["/invite.jpg?v=9"],
   },
   icons: {
     icon: "/favicon.svg",
