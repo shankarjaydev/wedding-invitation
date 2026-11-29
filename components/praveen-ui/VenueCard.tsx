@@ -6,9 +6,9 @@ import { GoldDivider } from "./GoldDivider";
 import { MapPin, Navigation } from "lucide-react";
 
 const MAP_DIRECTIONS_URL =
-  "https://www.google.com/maps/search/?api=1&query=JK+Convention+Velpuru+Andhra+Pradesh";
+  "https://www.google.com/maps/search/?api=1&query=16.718067,81.6657127";
 const MAP_EMBED_URL =
-  "https://maps.google.com/maps?q=Velpuru+West+Godavari+Andhra+Pradesh&t=&z=14&ie=UTF8&iwloc=&output=embed";
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3821.1760181742943!2d81.6657127!3d16.718067!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a37c9003197c8af%3A0x92a0c93ec682e7ad!2sJ%20K%20convention!5e0!3m2!1sen!2sin!4v1795943663803!5m2!1sen!2sin";
 
 export const VenueCard: React.FC = () => {
   return (
@@ -83,8 +83,9 @@ export const VenueCard: React.FC = () => {
             title="J.K. Convention Velpuru Location"
             src={MAP_EMBED_URL}
             className="h-full w-full border-0"
+            allowFullScreen
             loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
+            referrerPolicy="strict-origin-when-cross-origin"
           />
         </div>
       </div>
